@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Тест на тип привлекательности — быстрый квиз</title>
+<style>
+  :root{
+    --bg:#0f1115;
+    --card:#151925;
+    --muted:#8a90a2;
+    --text:#e8ecf8;
+    --accent:#6ae6b7;
+    --accent-2:#7db6ff;
+    --danger:#ff7d7d;
+    --shadow: 0 10px 30px rgba(0,0,0,.35);
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:radial-gradient(1200px 800px at 20% 0%, rgba(109,182,255,.12), transparent 50%),
+                              radial-gradient(1000px 700px at 100% 100%, rgba(106,230,183,.10), transparent 50%),
+                              var(--bg);
+             color:var(--text); font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, "Helvetica Neue", Arial; }
+  a{color:inherit}
+  .wrap{max-width:960px;margin:0 auto;padding:24px}
+  header.hero{
+    display:flex;align-items:center;justify-content:space-between;gap:24px;margin:8px 0 24px;
+    padding:20px 22px;background:linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.0));
+    border:1px solid rgba(255,255,255,.06); border-radius:20px; box-shadow:var(--shadow);
+  }
+  .hero h1{font-size: clamp(22px, 3vw, 34px);line-height:1.2;margin:0}
+  .sub{color:var(--muted);font-size:14px;margin-top:8px}
+  .badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+  .badge{font-size:12px;padding:6px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.08);color:#cfd6eb}
+  .card{background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.015));
+        border:1px solid rgba(255,255,255,.06); border-radius: var(--radius); box-shadow:var(--shadow);}
+  .stage{padding:22px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .btn{
+    appearance:none; border:none; cursor:pointer;
+    background:linear-gradient(135deg, var(--accent) 0%, #57d9e3 100%);
+    color:#0e1219; font-weight:700; padding:14px 18px; border-radius:14px; transition:.2s transform, .2s opacity;
+  }
+  .btn:hover{transform:translateY(-1px)}
+  .btn.secondary{background:rgba(255,255,255,.06); color:#eaf2ff; border:1px solid rgba(255,255,255,.10)}
+  .btn.ghost{background:transparent;border:1px dashed rgba(255,255,255,.20);color:#cfe8ff}
+  .choice{
+    display:flex;align-items:center;gap:12px; padding:14px; border-radius:14px; cursor:pointer;
+    background:rgba(255,255,255,.02); border:1px solid rgba(255,255,255,.06);
+  }
+  .choice:hover{border-color:rgba(255,255,255,.18)}
+  .choice input{accent-color: var(--accent); transform:scale(1.15)}
+  .choices{display:grid; gap:12px; margin-top:14px}
+  .muted{color:var(--muted)}
+  .row{display:flex; gap:12px; flex-wrap:wrap; align-items:center}
+  .space{height:8px}
+  .progress{height:10px; background:#0e1220; border:1px solid rgba(255,255,255,.06); border-radius:999px; overflow:hidden}
+  .bar{height:100%; width:0%; background:linear-gradient(90deg, var(--accent), var(--accent-2)); transition:width .3s ease}
+  .footer-cta{display:flex; gap:12px; flex-wrap:wrap; margin-top:16px}
+  .pill{padding:10px 12px; border-radius:999px; background:rgba(255,255,255,.06); color:#cfe8ff; font-size:13px}
+  .center{text-align:center}
+  .result{display:grid; gap:16px}
+  .result h3{margin:0 0 6px}
+  .columns{display:grid;grid-template-columns:1fr;gap:14px}
+  @media(min-width:860px){ .columns{grid-template-columns:1fr 1fr} }
+  .kicker{font-size:12px; color:#c3cbe2; letter-spacing:.12em; text-transform:uppercase}
+  .cta-box{background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+           border:1px dashed rgba(255,255,255,.18); padding:14px; border-radius:14px}
+  .tiny{font-size:12px;color:#aeb6cf}
+  .split{display:grid;grid-template-columns:1fr;gap:12px}
+  @media(min-width:720px){.split{grid-template-columns:1fr 1fr}}
+  .gender-card{padding:16px}
+  .gender-card h3{margin:0 0 6px}
+  .label{font-size:13px;color:#aeb6cf}
+  .brand{font-weight:800;background: linear-gradient(90deg,#fff,#cfe8ff); -webkit-background-clip:text; background-clip:text; color:transparent}
+  .link{color:#bfe1ff;text-decoration:none;border-bottom:1px dashed rgba(191,225,255,.35)}
+  .divider{height:1px;background:rgba(255,255,255,.07);margin:12px 0}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero card">
+      <div>
+        <div class="kicker">Быстрый тест • 2 минуты</div>
+        <h1><span class="brand">Пройди быстрый тест</span> на тип привлекательности</h1>
+        <div class="sub">Узнай свой тип и как он может помочь тебе в отношениях, доходе и реализации.</div>
+        <div class="badges">
+          <div class="badge">Результат сразу</div>
+          <div class="badge">8–10 вопросов</div>
+          <div class="badge">Для мужчин и женщин</div>
+        </div>
+      </div>
+      <div class="row">
+        <button class="btn" id="startBtn">Начать тест</button>
+        <button class="btn secondary" id="toTelegram" onclick="window.open('https://t.me/andrey_brand','_blank')">Подписаться на Telegram</button>
+      </div>
+    </header>
+
+    <section id="stage" class="stage card" style="display:none;">
+      <div class="progress"><div class="bar" id="bar"></div></div>
+      <div id="content"></div>
+    </section>
+
+    <footer class="center tiny" style="margin-top:18px">
+      Сделано для канала <span class="brand">Андрея</span>. Вдохновляй, зарабатывай, будь уверен.
+    </footer>
+  </div>
+
+<script>
+// --- Test Engine ---
+const GENDERS = { MALE: 'male', FEMALE: 'female'};
+let state = {
+  step: 0,
+  gender: null,
+  answers: [] // store selected option keys
+};
+
+const QUESTIONS = {
+  common: [
+    { key:'intro', type:'gender' },
+    { key:'q1', textMale:'Как ты ведёшь себя в новых знакомствах?',
+                 textFemale:'Как ты ведёшь себя в новых знакомствах?',
+      options:[
+        {k:'lead', label:'Легко беру инициативу'},
+        {k:'observe', label:'Осторожно присматриваюсь'},
+        {k:'wait', label:'Жду, пока заговорят со мной'}
+      ]},
+    { key:'q2', textMale:'Что тебе проще?',
+                 textFemale:'Что тебе проще?',
+      options:[
+        {k:'social', label:'Общаться с новыми людьми'},
+        {k:'camera', label:'Говорить на камеру'},
+        {k:'both-hard', label:'Сложно и то, и то'}
+      ]},
+    { key:'q3', textMale:'Как ты выражаешь эмоции в общении?',
+                 textFemale:'Как ты выражаешь эмоции в общении?',
+      options:[
+        {k:'expressive', label:'Открыто: улыбка, жесты'},
+        {k:'calm', label:'Сдержанно'},
+        {k:'depends', label:'Зависит от ситуации'}
+      ]},
+    { key:'q4', textMale:'Стиль и образ – это для тебя…',
+                 textFemale:'Стиль и образ – это для тебя…',
+      options:[
+        {k:'strong-style', label:'Сильная сторона'},
+        {k:'ok-style', label:'Средне, иногда сомневаюсь'},
+        {k:'weak-style', label:'Не уверен(а)'}
+      ]},
+    { key:'q5', textMale:'Что ближе в заработке?',
+                 textFemale:'Что ближе в заработке?',
+      options:[
+        {k:'own-project', label:'Свой проект или блог'},
+        {k:'team', label:'Работа в команде'},
+        {k:'freelance', label:'Фриланс/свободный график'}
+      ]},
+    { key:'q6', textMale:'Как ты относишься к публичности?',
+                 textFemale:'Как ты относишься к публичности?',
+      options:[
+        {k:'want-fame', label:'Хочу, чтобы меня знали'},
+        {k:'purposeful', label:'Публичность только ради дела'},
+        {k:'lowkey', label:'Не люблю лишнего внимания'}
+      ]},
+    { key:'q7', textMale:'Что важнее в общении?',
+                 textFemale:'Что важнее в общении?',
+      options:[
+        {k:'be-leader', label:'Быть лидером'},
+        {k:'support', label:'Поддерживать других'},
+        {k:'balance', label:'Сохранять баланс'}
+      ]},
+    { key:'q8', textMale:'Если у тебя 100k подписчиков, что выберешь?',
+                 textFemale:'Если у тебя 100k подписчиков, что выберешь?',
+      options:[
+        {k:'launch-course', label:'Запущу свой продукт/курс'},
+        {k:'ads', label:'Буду делать рекламу'},
+        {k:'for-fun', label:'Вести блог «для души»'}
+      ]},
+    { key:'q9', textMale:'Что бы ты хотел(а) усилить в себе в первую очередь?',
+                 textFemale:'Что бы ты хотела усилить в себе в первую очередь?',
+      options:[
+        {k:'confidence', label:'Уверенность и харизма'},
+        {k:'clarity', label:'Стратегию и чёткий план'},
+        {k:'aesthetics', label:'Образ, стиль, визуал'}
+      ]},
+  ]
+};
+
+const TYPE_PROFILES = {
+  'leader' : {
+    title:'Харизматичный лидер',
+    rel:'Твоя харизма — магнит. Слушай партнёра и оставляй пространство для взаимности.',
+    income:'Сильный формат: личный бренд о лидерстве/мотивации/коучинге. YouTube/интервью/подкаст + короткие клипы.',
+    strengths:['Уверенность и инициатива','Умеешь вдохновлять и собирать людей'],
+    growth:['Невербалика для лидера: осанка, паузы, взгляд','Делегирование и системность в контенте']
+  },
+  'magnet' : {
+    title:'Тихий магнетизм',
+    rel:'Ты притягиваешь глубиной и спокойствием. Добавь чуть больше инициативы в контакте.',
+    income:'Экспертный блог: психология/бьюти/дизайн/образ. Формат: разборы, спокойные объяснения, эстетика.',
+    strengths:['Умение слушать и чувствовать','Доверие с первой минуты'],
+    growth:['Уверенная подача: голос, жесты, микромимика','Работа над образом и визуальным стилем']
+  },
+  'enthusiast' : {
+    title:'Энергичный энтузиаст',
+    rel:'Твоя энергия зажигает. Следи, чтобы не спешить в выводах и обещаниях.',
+    income:'Развлекательный/лайфстайл/тревел-контент, челленджи, реакции. Монетизация: интеграции + собственные продукты.',
+    strengths:['Заражаешь эмоцией','Лёгкость в общении и кадре'],
+    growth:['Структура выпусков и контент-план','Техники удержания внимания на 30–60 сек']
+  },
+  'strategist' : {
+    title:'Стратег‑эксперт',
+    rel:'Стабильность и логика — твои опоры. Добавь немного спонтанности и тепла.',
+    income:'Эксперт-гуру: образование/бизнес/финансы. Длинные разборы + короткие тезисы для TikTok/Reels.',
+    strengths:['Системность и доказательность','Глубина и аналитика'],
+    growth:['Язык тела для доверия: открытые жесты, микропаузирование','Сторителлинг и кейсы учеников']
+  },
+  'aesthetic' : {
+    title:'Эстет‑брендмейкер',
+    rel:'Визуал и стиль — сильная сторона. Не прячь голос и позицию.',
+    income:'Бьюти/стиль/съёмки/брендинг. Формат: «до/после», гайды по образу, пресеты, консультации.',
+    strengths:['Чувство вкуса и композиции','Внимание к деталям'],
+    growth:['Уверенная речь в кадре','Пакетирование услуг и прайс']
+  },
+  'analyst' : {
+    title:'Аналитик‑наставник',
+    rel:'Ты замечаешь нюансы и причинно‑следственные связи. Добавь больше эмоции в подачу.',
+    income:'Разборы профилей, ошибок, стратегий. Формат: «почему это работает/нет», таблицы, чек‑листы.',
+    strengths:['Глубокое понимание механики','Умение обучать'],
+    growth:['Харизма через голос и темп','Короткие эмоциональные истории']
+  }
+};
+
+// lightweight scoring map: each option key contributes to certain archetypes
+const SCORE_MAP = {
+  'lead':      {leader:2, enthusiast:1},
+  'observe':   {strategist:1, magnet:1, analyst:1},
+  'wait':      {magnet:1, analyst:1},
+
+  'social':    {leader:1, enthusiast:2},
+  'camera':    {leader:1, strategist:1, aesthetic:1},
+  'both-hard': {magnet:1, analyst:1},
+
+  'expressive':{enthusiast:2, leader:1},
+  'calm':      {magnet:2, strategist:1},
+  'depends':   {analyst:1, strategist:1},
+
+  'strong-style':{aesthetic:2, leader:1},
+  'ok-style':     {aesthetic:1, strategist:1},
+  'weak-style':   {analyst:1, magnet:1},
+
+  'own-project':{leader:1, strategist:1, aesthetic:1},
+  'team':       {strategist:1, analyst:1},
+  'freelance':  {enthusiast:1, magnet:1},
+
+  'want-fame': {leader:2, enthusiast:1},
+  'purposeful':{strategist:1, analyst:1},
+  'lowkey':    {magnet:2},
+
+  'be-leader': {leader:2},
+  'support':   {magnet:1, analyst:1},
+  'balance':   {strategist:1, aesthetic:1},
+
+  'launch-course':{leader:1, strategist:1},
+  'ads':          {enthusiast:1, aesthetic:1},
+  'for-fun':      {magnet:1},
+
+  'confidence': {leader:1, enthusiast:1},
+  'clarity':    {strategist:2, analyst:1},
+  'aesthetics': {aesthetic:2}
+};
+
+function start(){
+  document.getElementById('stage').style.display='block';
+  state.step=0;
+  state.answers=[];
+  render();
+}
+document.getElementById('startBtn').addEventListener('click', start);
+
+function setGender(g){
+  state.gender = g;
+  next();
+}
+
+function next(selectedKey){
+  if (selectedKey){ state.answers.push(selectedKey); }
+  state.step++;
+  render();
+}
+
+function back(){
+  if (state.step===0) return;
+  if (state.answers.length>0) state.answers.pop();
+  state.step--;
+  render();
+}
+
+function progressPct(){
+  const total = QUESTIONS.common.length - 1; // minus intro
+  const current = Math.min(state.step, total);
+  return Math.round( (current / total) * 100 );
+}
+
+function computeType(){
+  const score = {leader:0, magnet:0, enthusiast:0, strategist:0, aesthetic:0, analyst:0};
+  state.answers.forEach(k => {
+    const map = SCORE_MAP[k] || {};
+    Object.keys(map).forEach(t => score[t]+=map[t]);
+  });
+  // pick top type
+  let best = 'leader', bestV = -Infinity;
+  for (const k in score){ if (score[k] > bestV){ best=k; bestV=score[k]; } }
+  return best;
+}
+
+function render(){
+  const container = document.getElementById('content');
+  const bar = document.getElementById('bar');
+  // Intro (gender)
+  if (state.step===0){
+    bar.style.width='0%';
+    container.innerHTML = `
+      <div class="split">
+        <div class="gender-card card">
+          <h3>Кто проходит тест?</h3>
+          <div class="label">Выбери свой пол — под это подстроятся формулировки вопросов</div>
+          <div class="footer-cta" style="margin-top:14px">
+            <button class="btn" onclick="setGender('${GENDERS.MALE}')">Мужчина</button>
+            <button class="btn secondary" onclick="setGender('${GENDERS.FEMALE}')">Женщина</button>
+          </div>
+        </div>
+        <div class="cta-box">
+          <div class="kicker">Как это работает</div>
+          <div style="margin-top:6px">Ответь на 9 коротких вопросов. Мы покажем твой <b>тип привлекательности</b> и подскажем, как усилить отношения и доход через личный бренд.</div>
+          <div class="divider"></div>
+          <div class="row">
+            <span class="pill">⏳ 2 минуты</span>
+            <span class="pill">📊 результат сразу</span>
+            <span class="pill">🎯 персональные рекомендации</span>
+          </div>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  // Questions
+  const qIndex = state.step; // 1..9 (since 0 is intro)
+  const q = QUESTIONS.common[qIndex];
+  if (q){
+    bar.style.width = progressPct() + '%';
+    const questionText = state.gender===GENDERS.MALE ? q.textMale : q.textFemale;
+    const opts = q.options.map(o => `
+      <label class="choice">
+        <input type="radio" name="q" value="${o.k}" />
+        <span>${o.label}</span>
+      </label>
+    `).join('');
+    container.innerHTML = `
+      <div class="row" style="justify-content:space-between;align-items:center">
+        <div class="kicker">Вопрос ${qIndex} из ${QUESTIONS.common.length-1}</div>
+        <button class="btn ghost" onclick="back()">Назад</button>
+      </div>
+      <h2 style="margin:6px 0 0">${questionText}</h2>
+      <div class="choices">${opts}</div>
+      <div class="footer-cta">
+        <button class="btn" id="nextQ">Далее</button>
+      </div>
+      <div class="tiny muted">Выбор поможет точнее определить тип и дать рекомендации.</div>
+    `;
+    document.getElementById('nextQ').addEventListener('click', ()=>{
+      const checked = Array.from(document.querySelectorAll('input[name="q"]')).find(i=>i.checked);
+      if (!checked){
+        flash('Пожалуйста, выбери вариант ответа.');
+        return;
+      }
+      next(checked.value);
+    });
+    return;
+  }
+
+  // Result
+  bar.style.width='100%';
+  const typeKey = computeType();
+  const p = TYPE_PROFILES[typeKey];
+  const title = p.title + (state.gender===GENDERS.MALE ? '' : '');
+  container.innerHTML = `
+    <div class="row" style="justify-content:space-between;align-items:center">
+      <div class="kicker">Готово</div>
+      <button class="btn ghost" onclick="location.reload()">Пройти заново</button>
+    </div>
+    <h2 style="margin:6px 0 0">Твой тип: ${title}</h2>
+    <div class="muted">Рекомендации ниже помогут усилить привлекательность, отношения и доход.</div>
+    <div class="result">
+      <div class="columns">
+        <div class="card" style="padding:14px">
+          <h3>Сильные стороны</h3>
+          <ul>
+            ${p.strengths.map(s=>`<li>${s}</li>`).join('')}
+          </ul>
+        </div>
+        <div class="card" style="padding:14px">
+          <h3>Точки роста</h3>
+          <ul>
+            ${p.growth.map(s=>`<li>${s}</li>`).join('')}
+          </ul>
+        </div>
+      </div>
+      <div class="columns">
+        <div class="card" style="padding:14px">
+          <h3>В отношениях</h3>
+          <div>${p.rel}</div>
+        </div>
+        <div class="card" style="padding:14px">
+          <h3>Доход и блог</h3>
+          <div>${p.income}</div>
+        </div>
+      </div>
+      <div class="cta-box">
+        <div><b>Хочешь усилить уверенность в 2–3 раза?</b> Используй мою методику <b>языков тела</b> (осанка, взгляд, голос, паузы). Я подробно показываю всё в закрытых материалах в Telegram.</div>
+        <div class="footer-cta">
+          <button class="btn" onclick="alert('Ссылка на урок будет добавлена позже 😊')">Посмотреть урок</button>
+          <button class="btn secondary" onclick="window.open('https://t.me/andrey_brand','_blank')">Подписаться на Telegram</button>
+        </div>
+        <div class="tiny" style="margin-top:6px">Благодарность за прохождение теста — подпишись на канал, там ещё больше материалов, которые сделают твою жизнь лучше.</div>
+      </div>
+    </div>
+  `;
+}
+
+function flash(msg){
+  const el = document.createElement('div');
+  el.textContent = msg;
+  el.style.position='fixed';
+  el.style.left='50%'; el.style.top='20px'; el.style.transform='translateX(-50%)';
+  el.style.background='linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.06))';
+  el.style.border='1px solid rgba(255,255,255,.18)';
+  el.style.padding='10px 14px';
+  el.style.borderRadius='10px';
+  el.style.backdropFilter='blur(6px)';
+  el.style.zIndex='9999';
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(), 1800);
+}
+
+</script>
+</body>
+</html>
